@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050814" />
+  <title>طاولة الملك v11.1 — ترتيب ومجموعات + هبوط (<5) + رادار + AI + واتساب</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --card: rgba(13, 21, 40, 0.92);
+      --border: rgba(56, 189, 248, 0.22);
+      --accent: #10b981;
+      --cyan: #38bdf8;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --whatsapp: #25d366;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56,189,248,0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(168,85,247,0.15), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1140px; margin: auto; }
+    .https-alert {
+      display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.5);
+      color: #fde68a; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    .https-alert.show { display: flex; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; background: linear-gradient(135deg,#0284c7,#10b981); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input, select, button { border-radius: 12px; padding: 10px 13px; font-size: 0.9rem; font-weight: 700; }
+    input, select { background: #0f172a; color: var(--text); border: 1px solid var(--border); flex: 1; min-width: 140px; }
+    input[type="number"] { flex: 0 0 auto; width: 92px; min-width: 92px; text-align: center; }
+    input[type="range"] { flex: 0 0 auto; width: 125px; min-width: 105px; padding: 0; }
+    button { border: 0; cursor: pointer; background: #1e293b; color: var(--text); }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-green { background: linear-gradient(135deg,#10b981,#059669); color: #022c22; }
+    .btn-wa { background: linear-gradient(135deg,#25d366,#16a34a); color: #052e16; }
+    .btn-blue { background: linear-gradient(135deg,#3b82f6,#2563eb); color: #fff; }
+    .btn-cyan { background: linear-gradient(135deg,#0ea5e9,#0284c7); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg,#f59e0b,#d97706); color: #271500; }
+    .btn-purple { background: linear-gradient(135deg,#a855f7,#7e22ce); color: #fff; }
+    .btn-red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .btn-ghost { background: rgba(255,255,255,0.07); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: rgba(15,23,42,0.8); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+    .kpi small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .kpi strong { color: #fde68a; font-size: 1.05rem; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .fighter { background: rgba(15,23,42,0.86); border: 1px solid var(--border); border-radius: 18px; padding: 16px; text-align: center; }
+    .avatar { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 8px; background: #1e293b; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 2.1rem; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .score { font-size: 3.3rem; font-weight: 900; margin: 8px 0; font-variant-numeric: tabular-nums; }
+    .cam-box { position: relative; min-height: 240px; background: #020617; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .cam-box video, .cam-box img, .cam-box iframe { width: 100%; height: 340px; border: 0; object-fit: cover; display: none; }
+    .cam-box .active { display: block; }
+    .cam-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+    .cam-overlay.active { display: block; }
+    .cam-hud { position: absolute; top: 10px; left: 10px; right: 10px; display: none; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+    .cam-hud.show { display: flex; }
+    .hud-pill { background: rgba(2,6,23,0.84); border: 1px solid rgba(56,189,248,0.35); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: #7dd3fc; }
+    .radar-wrap { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; background: rgba(2,6,23,0.75); border: 1px solid rgba(16,185,129,0.3); border-radius: 14px; padding: 10px 12px; }
+    canvas#radarCanvas { width: 116px; height: 116px; border-radius: 50%; border: 1px solid rgba(16,185,129,0.45); background: radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(2,6,23,0.96) 72%); flex-shrink: 0; }
+    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(15,23,42,0.82); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; background: rgba(56,189,248,0.18); color: #7dd3fc; font-weight: 700; }
+    .badge-drop { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .badge-done { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .medal { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.38); }
+    .medal.mythic { background: rgba(168,85,247,0.24); color: #f3e8ff; border-color: rgba(168,85,247,0.65); }
+    .photo-preview { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); display: none; }
+    .photo-preview.show { display: inline-block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid rgba(56,189,248,0.16); text-align: right; }
+    th { color: var(--cyan); font-weight: 800; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #6ee7b7; border: 1px solid #10b981; padding: 10px 18px; border-radius: 999px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 999; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="httpsAlert" class="https-alert">
+      <span>تنبيه: الكاميرا الداخلية قد تُحجب عند فتح الملف مباشرة من الجهاز. استخدم HTTPS أو localhost للكاميرا، وباقي الأزرار تعمل فوراً.</span>
+      <button type="button" id="copyCmdBtn" class="btn-gold">نسخ npx serve .</button>
+    </div>
+
+    <header>
+      <div class="brand">
+        <div class="brand-icon">👑</div>
+        <div>
+          <h1 style="margin:0;font-size:1.25rem;">طاولة الملك <span class="badge">v11.1</span></h1>
+          <small style="color:var(--cyan);">ترتيب ومجموعات • هبوط (&lt;5) لفة كاملة • رادار + AI • واتساب • أوسمة 100k</small>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" id="whatsappBtn" class="btn-wa">💬 إرسال واتساب</button>
+        <button type="button" id="modeLeagueBtn" class="btn-green">وضع الدوري</button>
+        <button type="button" id="modeWalletBtn" class="btn-ghost">المحفظة</button>
+        <button type="button" id="undoBtn" class="btn-ghost">تراجع</button>
+        <button type="button" id="exportBtn" class="btn-ghost">تصدير</button>
+        <button type="button" id="resetBtn" class="btn-red">تصفير</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi"><small>👑 متصدر الأوسمة / ELO</small><strong id="topElo">—</strong></div>
+      <div class="kpi"><small>🍽️ بطاقات العشاء</small><strong id="dinnerTotalKpi">0</strong></div>
+      <div class="kpi"><small>🤖 نقاط رصدها AI</small><strong id="aiPointsKpi">0</strong></div>
+      <div class="kpi"><small>⬇️ هابطون ينتظرون لفة</small><strong id="droppedKpi">0</strong></div>
+      <div class="kpi"><small>🏅 أعلى وسام مفتوح</small><strong id="topMedalKpi">—</strong></div>
+    </div>
+
+    <!-- إضافة اللاعبين -->
+    <section class="card">
+      <h3 style="margin:0 0 10px;">إضافة اللاعبين</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="playerNameInput" type="text" placeholder="اكتب اسم اللاعب..." />
+        <img id="photoPreview" class="photo-preview" alt="معاينة" />
+        <label class="btn-ghost" style="cursor:pointer;">📷 صورة <input id="playerPhotoInput" type="file" accept="image/*" hidden /></label>
+        <select id="addDestSelect">
+          <option value="league">إضافة للدوري والمجموعات</option>
+          <option value="queue">قائمة الانتظار فقط (بدون دوري)</option>
+          <option value="table0">تعيينه في الطاولة 1</option>
+          <option value="table1">تعيينه في الطاولة 2</option>
+        </select>
+        <button type="button" id="addPlayerBtn" class="btn-green">+ إضافة لاعب</button>
+        <button type="button" id="quickPackBtn" class="btn-blue">+ 4 لاعبين سريع</button>
+      </div>
+      <div class="row">
+        <span class="badge" id="statsBadge">اللاعبون: 0 | المباريات: 0 | اللفات: 0</span>
+        <button type="button" id="autoMatchBtn" class="btn-ghost">اختيار مواجهة تلقائية</button>
+        <button type="button" id="genLeagueBtn" class="btn-ghost">توليد مباريات الدوري</button>
+        <button type="button" id="shuffleGroupsBtn" class="btn-cyan">توزيع المجموعات (A/B)</button>
+        <button type="button" id="endLapBtn" class="btn-gold">🔄 إنهاء لفة يدوياً</button>
+      </div>
+    </section>
+
+    <!-- الكاميرا + AI + الرادار -->
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <strong>الكاميرا والتحكيم بالذكاء الاصطناعي (AI) + الرادار</strong>
+        <div class="row">
+          <button type="button" id="camStartBtn" class="btn-green">تشغيل كاميرا الجهاز</button>
+          <button type="button" id="camStopBtn" class="btn-red">إيقاف</button>
+          <button type="button" id="snapBtn" class="btn-gold">لقطة</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <select id="camDeviceSelect"><option value="">الكاميرا الافتراضية</option></select>
+        <input id="extCamUrl" type="url" placeholder="رابط كاميرا ثانية (MJPEG / صورة / صفحة بث)..." />
+        <select id="extCamType">
+          <option value="img">بث صورة / MJPEG</option>
+          <option value="iframe">تضمين رابط (iframe)</option>
+        </select>
+        <button type="button" id="extCamConnectBtn" class="btn-cyan">ربط الكاميرا الثانية</button>
+      </div>
+      <div class="cam-box">
+        <video id="camVideo" autoplay playsinline muted></video>
+        <img id="extCamImg" alt="كاميرا ثانية" />
+        <iframe id="extCamFrame" title="كاميرا ثانية"></iframe>
+        <canvas id="aiOverlayCanvas" class="cam-overlay"></canvas>
+        <div id="camHud" class="cam-hud">
+          <span class="hud-pill" id="hudScore">0 - 0</span>
+          <span class="hud-pill" id="hudAiStatus">AI: متوقف</span>
+          <span class="hud-pill" id="hudMotion">حركة: يسار 0 | يمين 0</span>
+        </div>
+        <div id="camPlaceholder" style="color:var(--muted);padding:16px;text-align:center;">شغّل كاميرا الجهاز أو اربط كاميرا ثانية لتفعيل التحكيم والرادار.</div>
+      </div>
+
+      <div class="radar-wrap">
+        <canvas id="radarCanvas" width="116" height="116"></canvas>
+        <div style="flex:1;min-width:220px;">
+          <div class="row" style="margin-bottom:8px;">
+            <button type="button" id="aiToggleBtn" class="btn-cyan">🤖 تفعيل حكم AI</button>
+            <button type="button" id="calToggleBtn" class="btn-ghost">📐 معايرة الطاولة</button>
+            <label style="font-size:0.84rem;">الحساسية: <input id="aiSensInput" type="range" min="15" max="75" value="38" /></label>
+            <label style="font-size:0.84rem;">تهدئة (ث): <input id="aiCooldownInput" type="number" min="1" max="10" value="2" style="width:66px;min-width:66px;" /></label>
+          </div>
+          <div id="aiDecisionLog" style="font-size:0.84rem;color:#6ee7b7;">📡 الرادار جاهز: يراقب حركة الطاولة والنبضات بين اللاعبين.</div>
+        </div>
+      </div>
+      <div id="snapList" class="row" style="margin-top:10px;"></div>
+    </section>
+
+    <!-- حلبة اللعب -->
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+        <strong id="matchModeLabel">الوضع الحالي: دوري</strong>
+        <div class="row">
+          <label style="font-size:0.85rem;">الهدف: <input id="targetInput" type="number" min="1" max="4000" value="10" /></label>
+          <label style="font-size:0.85rem;">فرق الحسم: <input id="diffInput" type="number" min="1" max="4000" value="2" /></label>
+          <label style="font-size:0.85rem;">حد الهبوط: <input id="dropKeepInput" type="number" min="0" max="4000" value="5" /></label>
+          <label style="font-size:0.85rem;">لفة انتظار: <input id="lapWaitInput" type="number" min="1" max="20" value="1" style="width:66px;min-width:66px;" /></label>
+          <button type="button" id="lockBtn" class="btn-ghost">🔓 قفل النتيجة</button>
+          <button type="button" id="swapBtn" class="btn-ghost">تبديل الطاولة</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:10px;">
+        <select id="cardTargetSelect"></select>
+        <select id="cardTypeSelect">
+          <option value="dinner">🍽️ عليهم عشاء لك (الدوري فقط)</option>
+          <option value="immunity">🛡️ إعفاء ملكي</option>
+          <option value="double_elo">⚡ مضاعفة ELO</option>
+          <option value="var_override">🔍 حق اعتراض VAR</option>
+        </select>
+        <button type="button" id="grantCardBtn" class="btn-purple">🎴 منح البطاقة</button>
+        <button type="button" id="boost500Btn" class="btn-gold">+500 وسام</button>
+        <button type="button" id="boost4000Btn" class="btn-purple">+4000 وسام</button>
+      </div>
+      <div class="grid-2">
+        <div class="fighter">
+          <div id="p0Avatar" class="avatar">🏓</div>
+          <div id="p0Name" style="font-size:1.2rem;font-weight:800;">لاعب 1</div>
+          <div id="p0Score" class="score">0</div>
+          <div class="row" style="justify-content:center;">
+            <button type="button" id="p0Minus" class="btn-ghost score-btn">−1</button>
+            <button type="button" id="p0Plus" class="btn-green score-btn">+1 نقطة</button>
+          </div>
+        </div>
+        <div class="fighter">
+          <div id="p1Avatar" class="avatar">🏓</div>
+          <div id="p1Name" style="font-size:1.2rem;font-weight:800;">لاعب 2</div>
+          <div id="p1Score" class="score">0</div>
+          <div class="row" style="justify-content:center;">
+            <button type="button" id="p1Minus" class="btn-ghost score-btn">−1</button>
+            <button type="button" id="p1Plus" class="btn-green score-btn">+1 نقطة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ترتيب الدوري والمجموعات + جدول المباريات -->
+    <div class="grid-2">
+      <section class="card">
+        <h3 style="margin:0 0 8px;">🏆 ترتيب الدوري (النقاط / الأوسمة)</h3>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>اللاعب</th>
+                <th>مجموعة</th>
+                <th>فوز</th>
+                <th>خسارة</th>
+                <th>نقاط</th>
+                <th>الأوسمة</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 style="margin:0 0 8px;">🗂️ المجموعات ومباريات الدوري</h3>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div class="item" style="flex-direction:column;align-items:flex-start;">
+            <strong>المجموعة A</strong>
+            <div id="groupAList" style="color:var(--cyan);font-size:0.86rem;margin-top:4px;">—</div>
+          </div>
+          <div class="item" style="flex-direction:column;align-items:flex-start;">
+            <strong>المجموعة B</strong>
+            <div id="groupBList" style="color:#fde68a;font-size:0.86rem;margin-top:4px;">—</div>
+          </div>
+        </div>
+        <div id="fixturesList" class="list"></div>
+      </section>
+    </div>
+
+    <div class="grid-3">
+      <section class="card">
+        <h3 style="margin:0 0 8px;">اللاعبون والأوسمة</h3>
+        <div id="playersList" class="list"></div>
+      </section>
+      <section class="card">
+        <h3 style="margin:0 0 8px;">⬇️ الهابطون (انتظار لفة كاملة)</h3>
+        <div id="droppedList" class="list"></div>
+      </section>
+      <section class="card">
+        <h3 style="margin:0 0 8px;">سجل المباريات</h3>
+        <div id="historyList" class="list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">تم</div>
+
+  <script>
+    (function () {
+      const KEY = 'kings_table_v11_1_state';
+      const $ = id => document.getElementById(id);
+
+      const CARD_LABELS = {
+        dinner: '🍽️ عليهم عشاء لك',
+        immunity: '🛡️ إعفاء ملكي',
+        double_elo: '⚡ مضاعفة ELO',
+        var_override: '🔍 حق اعتراض VAR'
+      };
+
+      const MEDAL_TIERS = [
+        { min: 1000, label: '🥉 وسام 1000', mythic: false },
+        { min: 2000, label: '🥈 وسام 2000', mythic: false },
+        { min: 3000, label: '🥇 وسام 3000', mythic: false },
+        { min: 4000, label: '👑 وسام 4000 الملكي', mythic: true },
+        { min: 5500, label: '💎 وسام 5500 الماسي', mythic: true },
+        { min: 7500, label: '🔥 وسام 7500 الأسطوري', mythic: true },
+        { min: 10000, label: '🌌 وسام 10000 الخارق', mythic: true },
+        { min: 25000, label: '⚡ وسام 25000 الأبدي', mythic: true },
+        { min: 50000, label: '🪐 وسام 50000 الكوني', mythic: true },
+        { min: 100000, label: '🏆 وسام 100000 الإمبراطوري', mythic: true }
+      ];
+
+      let stream = null, history = [], snapshots = [], pendingPhoto = '', scoreLocked = false;
+      let aiEnabled = false, aiTimer = null, prevFrame = null, aiCooldownUntil = 0, aiPointsDetected = 0, calMode = false;
+      let radarAngle = 0, radarPulse = 0, radarSide = 0;
+      const tableBox = { x: 0.12, y: 0.2, w: 0.76, h: 0.6 };
+      const aiCanvas = document.createElement('canvas'); aiCanvas.width = 160; aiCanvas.height = 90;
+      const aiCtx = aiCanvas.getContext('2d', { willReadFrequently: true });
+
+      const defaultState = () => ({
+        mode: 'league', target: 10, diff: 2, dropKeep: 5, lapWait: 1, lapsDone: 0,
+        players: [], queue: [], dropped: [],
+        table: [null, null], scores: [0, 0], fixtures: [], history: []
+      });
+
+      let state = load();
+
+      function load() {
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (!raw) return defaultState();
+          return { ...defaultState(), ...JSON.parse(raw) };
+        } catch { return defaultState(); }
+      }
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(state)); }
+        catch {
+          try {
+            const lite = { ...state, players: state.players.map(p => ({ ...p, photo: '' })) };
+            localStorage.setItem(KEY, JSON.stringify(lite));
+          } catch {}
+        }
+      }
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      function getP(id) { return state.players.find(p => p.id === id) || null; }
+      function getMedalScore(p) { return Number(p.elo || 1000) + Number(p.medalBonus || 0); }
+      function getMedalsForPlayer(p) {
+        const score = getMedalScore(p);
+        const unlocked = MEDAL_TIERS.filter(t => score >= t.min);
+        const next = MEDAL_TIERS.find(t => score < t.min) || null;
+        return { score, unlocked, next };
+      }
+
+      function assignGroups(shuffle = false) {
+        const list = [...state.players];
+        if (shuffle) {
+          for (let i = list.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [list[i], list[j]] = [list[j], list[i]];
+          }
+        }
+        list.forEach((p, idx) => { p.group = idx % 2 === 0 ? 'A' : 'B'; });
+      }
+
+      function compressPhoto(file, cb) {
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const max = 200, ratio = Math.min(max / img.width, max / img.height, 1);
+            c.width = Math.max(1, Math.round(img.width * ratio));
+            c.height = Math.max(1, Math.round(img.height * ratio));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            cb(c.toDataURL('image/jpeg', 0.78));
+          };
+          img.onerror = () => cb(''); img.src = r.result;
+        };
+        r.onerror = () => cb(''); r.readAsDataURL(file);
+      }
+
+      function addPlayer(name, dest = 'league', photo = '') {
+        const clean = (name || '').trim();
+        if (!clean) return toast('اكتب اسم اللاعب أولاً');
+        const group = state.players.length % 2 === 0 ? 'A' : 'B';
+        const p = { id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name: clean, group, photo, wins: 0, losses: 0, points: 0, elo: 1000, medalBonus: 0, cards: [] };
+        state.players.push(p);
+        if (dest === 'table0') state.table[0] = p.id;
+        else if (dest === 'table1') state.table[1] = p.id;
+        else if (dest === 'queue') state.queue.push(p.id);
+        else {
+          if (!state.table[0]) state.table[0] = p.id;
+          else if (!state.table[1]) state.table[1] = p.id;
+          else state.queue.push(p.id);
+          buildFixtures();
+        }
+        save(); render(); toast('تمت إضافة ' + clean);
+      }
+
+      function buildFixtures() {
+        const done = state.fixtures.filter(f => f.done);
+        const pairs = new Set(done.map(f => [f.a, f.b].sort().join('|')));
+        const next = [];
+        for (let i = 0; i < state.players.length; i++) {
+          for (let j = i + 1; j < state.players.length; j++) {
+            const a = state.players[i].id, b = state.players[j].id;
+            const k = [a, b].sort().join('|');
+            if (!pairs.has(k)) next.push({ a, b, done: false });
+          }
+        }
+        state.fixtures = [...done, ...next];
+      }
+
+      function pickMatch() {
+        const f = state.fixtures.find(x => !x.done);
+        if (f) { state.table = [f.a, f.b]; state.scores = [0, 0]; save(); render(); return toast('تم اختيار مواجهة من الدوري'); }
+        const eligible = state.players.filter(p => !state.dropped.some(d => d.playerId === p.id));
+        if (eligible.length >= 2) { state.table = [eligible[0].id, eligible[1].id]; state.scores = [0, 0]; save(); render(); toast('تم اختيار مواجهة مباشرة'); }
+        else toast('أضف لاعبين متاحين على الأقل');
+      }
+
+      function advanceDroppedLap() {
+        state.lapsDone = (state.lapsDone || 0) + 1;
+        const ready = [];
+        state.dropped = state.dropped.filter(d => {
+          d.lapsLeft -= 1;
+          if (d.lapsLeft <= 0) { ready.push(d.playerId); return false; }
+          return true;
+        });
+        ready.forEach(id => { if (!state.queue.includes(id) && !state.table.includes(id)) state.queue.push(id); });
+        if (ready.length) toast(`عاد ${ready.length} من الهابطين للانتظار بعد انتهاء اللفة`);
+      }
+
+      function grantCard() {
+        const p = getP($('cardTargetSelect').value);
+        const type = $('cardTypeSelect').value;
+        if (!p) return toast('اختر لاعباً أولاً');
+        if (type === 'dinner' && state.mode !== 'league') return toast('بطاقة العشاء متاحة في وضع الدوري فقط');
+        p.cards = p.cards || []; p.cards.push({ id: 'c_' + Date.now().toString(36), type });
+        if (type === 'immunity') {
+          state.dropped = state.dropped.filter(d => d.playerId !== p.id);
+          if (!state.queue.includes(p.id) && !state.table.includes(p.id)) state.queue.push(p.id);
+        }
+        save(); render(); toast('تم منح ' + CARD_LABELS[type]);
+      }
+
+      function boostMedals(amount) {
+        const p = getP($('cardTargetSelect').value);
+        if (!p) return toast('اختر لاعباً أولاً');
+        history.push(JSON.stringify(state));
+        p.medalBonus = (p.medalBonus || 0) + amount;
+        save(); render(); toast(`تمت إضافة +${amount} وسام لـ ${p.name}`);
+      }
+
+      function changeScore(side, delta, byAi = false) {
+        if (scoreLocked) return toast('النتيجة مقفلة');
+        if (!state.table[0] || !state.table[1]) return toast('عيّن لاعبين على الطاولة أولاً');
+        history.push(JSON.stringify(state));
+        state.scores[side] = Math.max(0, (state.scores[side] || 0) + delta);
+        if (delta > 0) { radarPulse = 1; radarSide = side === 0 ? -1 : 1; }
+        if (byAi && delta > 0) {
+          aiPointsDetected++;
+          $('aiDecisionLog').textContent = `🤖 رصد AI نقطة لصالح ${getP(state.table[side])?.name || 'لاعب'} (${state.scores[0]} - ${state.scores[1]})`;
+        }
+
+        const target = Math.max(1, Number(state.target) || 10);
+        const diff = Math.max(1, Number(state.diff) || 2);
+        const keep = Math.max(0, Number(state.dropKeep) || 5);
+        const lapWait = Math.max(1, Number(state.lapWait) || 1);
+        const [s0, s1] = state.scores;
+
+        if (Math.max(s0, s1) >= target && Math.abs(s0 - s1) >= diff) {
+          const wSide = s0 > s1 ? 0 : 1, lSide = wSide === 0 ? 1 : 0;
+          const w = getP(state.table[wSide]), l = getP(state.table[lSide]);
+          if (w && l) {
+            const loserScore = state.scores[lSide];
+            const hasImmunity = (l.cards || []).some(c => c.type === 'immunity');
+            const dropped = loserScore < keep && !hasImmunity;
+
+            w.wins += 1; w.points += 3; w.elo = (w.elo || 1000) + 16;
+            l.losses += 1; l.elo = Math.max(600, (l.elo || 1000) - 12);
+
+            let dinnerGranted = false;
+            if (state.mode === 'league') {
+              w.cards = w.cards || [];
+              w.cards.push({ id: 'c_' + Date.now().toString(36), type: 'dinner' });
+              dinnerGranted = true;
+            }
+
+            if (dropped) {
+              state.dropped = state.dropped.filter(d => d.playerId !== l.id);
+              state.dropped.push({ playerId: l.id, lapsLeft: lapWait });
+              const nextId = state.queue.shift() || null;
+              state.table[lSide] = nextId;
+            } else {
+              if (hasImmunity) {
+                const idx = l.cards.findIndex(c => c.type === 'immunity');
+                if (idx !== -1) l.cards.splice(idx, 1);
+              }
+              if (state.queue.length) {
+                const nextId = state.queue.shift();
+                state.queue.push(l.id);
+                state.table[lSide] = nextId;
+              }
+            }
+
+            advanceDroppedLap();
+
+            state.history.unshift({
+              winner: w.name, loser: l.name, score: `${Math.max(s0, s1)} - ${Math.min(s0, s1)}`,
+              mode: state.mode === 'league' ? 'دوري' : 'محفظة', dinnerGranted, byAi, dropped,
+              time: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' })
+            });
+            const f = state.fixtures.find(x => !x.done && ((x.a === w.id && x.b === l.id) || (x.a === l.id && x.b === w.id)));
+            if (f) f.done = true;
+            state.scores = [0, 0];
+            toast(dropped ? `فوز ${w.name} — هبوط ${l.name} (<${keep}) لفة انتظار` : `فوز ${w.name}`);
+          }
+        }
+        save(); render();
+      }
+
+      function buildWhatsappSummary() {
+        const p0 = getP(state.table[0]), p1 = getP(state.table[1]);
+        const sorted = [...state.players].sort((a, b) => (b.points - a.points) || (getMedalScore(b) - getMedalScore(a)));
+        const top = sorted[0];
+        const lines = [
+          `👑 *طاولة الملك v11.1*`,
+          `الوضع: ${state.mode === 'league' ? 'دوري (بطاقة عشاء)' : 'محفظة'} | اللفة: ${state.lapsDone || 0}`,
+          p0 && p1 ? `الطاولة: ${p0.name} (${state.scores[0]}) × ${p1.name} (${state.scores[1]})` : '',
+          top ? `المتصدر: ${top.name} (${top.points} نقطة | أوسمة ${getMedalScore(top)})` : '',
+          state.dropped.length ? `الهابطون: ${state.dropped.map(d => `${getP(d.playerId)?.name || '?'} (${d.lapsLeft} لفة)`).join('، ')}` : '',
+          state.history[0] ? `آخر مباراة: ${state.history[0].winner} فاز على ${state.history[0].loser} (${state.history[0].score})` : ''
+        ].filter(Boolean);
+        return lines.join('\n');
+      }
+
+      function shareWhatsapp() {
+        const text = buildWhatsappSummary();
+        navigator.clipboard?.writeText(text).catch(() => {});
+        const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener,noreferrer');
+        toast('تم تجهيز رسالة واتساب ونسخ الملخص');
+      }
+
+      function drawRadar() {
+        const cv = $('radarCanvas'); if (!cv) return;
+        const ctx = cv.getContext('2d');
+        const cx = 58, cy = 58, r = 52;
+        ctx.clearRect(0, 0, 116, 116);
+        ctx.strokeStyle = 'rgba(16,185,129,0.28)';
+        [18, 36, 52].forEach(rad => { ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke(); });
+        ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.moveTo(cx, cy - r); ctx.lineTo(cx, cy + r); ctx.stroke();
+        radarAngle += 0.06;
+        ctx.strokeStyle = 'rgba(16,185,129,0.9)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(radarAngle) * r, cy + Math.sin(radarAngle) * r); ctx.stroke();
+        if (radarPulse > 0.05) {
+          const px = cx + radarSide * 30;
+          ctx.fillStyle = `rgba(56,189,248,${radarPulse})`;
+          ctx.beginPath(); ctx.arc(px, cy, 8, 0, Math.PI * 2); ctx.fill();
+          radarPulse *= 0.92;
+        }
+        requestAnimationFrame(drawRadar);
+      }
+
+      function toggleAi() { aiEnabled ? stopAi() : startAi(); }
+      function startAi() {
+        const hasVideo = !!(stream && $('camVideo').videoWidth);
+        const hasImg = !!($('extCamImg').classList.contains('active') && $('extCamImg').complete);
+        if (!hasVideo && !hasImg) return toast('شغّل كاميرا الجهاز أو بث صورة MJPEG لتفعيل حكم AI');
+        aiEnabled = true; prevFrame = null;
+        $('aiToggleBtn').textContent = '⏹️ إيقاف حكم AI'; $('hudAiStatus').textContent = 'AI: يراقب';
+        aiTimer = setInterval(runAiFrame, 260);
+      }
+      function stopAi() { aiEnabled = false; clearInterval(aiTimer); aiTimer = null; prevFrame = null; $('aiToggleBtn').textContent = '🤖 تفعيل حكم AI'; $('hudAiStatus').textContent = 'AI: متوقف'; }
+
+      function drawCalibration() {
+        const cv = $('aiOverlayCanvas');
+        if (!calMode) { cv.classList.remove('active'); return; }
+        cv.classList.add('active'); cv.width = cv.clientWidth || 640; cv.height = cv.clientHeight || 340;
+        const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
+        const x = tableBox.x * cv.width, y = tableBox.y * cv.height, w = tableBox.w * cv.width, h = tableBox.h * cv.height;
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5; ctx.setLineDash([8, 6]); ctx.strokeRect(x, y, w, h);
+        ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h); ctx.stroke();
+      }
+
+      function runAiFrame() {
+        if (!aiEnabled || scoreLocked || Date.now() < aiCooldownUntil) return;
+        const src = (stream && $('camVideo').videoWidth) ? $('camVideo') : (($('extCamImg').classList.contains('active') && $('extCamImg').complete) ? $('extCamImg') : null);
+        if (!src) return;
+        try {
+          aiCtx.drawImage(src, 0, 0, aiCanvas.width, aiCanvas.height);
+          const data = aiCtx.getImageData(0, 0, aiCanvas.width, aiCanvas.height).data;
+          if (!prevFrame) { prevFrame = new Uint8ClampedArray(data); return; }
+          const sens = Number($('aiSensInput').value) || 38, threshold = Math.max(16, 98 - sens);
+          const x0 = Math.floor(tableBox.x * aiCanvas.width), y0 = Math.floor(tableBox.y * aiCanvas.height);
+          const x1 = Math.floor((tableBox.x + tableBox.w) * aiCanvas.width), y1 = Math.floor((tableBox.y + tableBox.h) * aiCanvas.height);
+          const midX = Math.floor((x0 + x1) / 2);
+          let leftM = 0, rightM = 0;
+          for (let y = y0; y < y1; y += 2) for (let x = x0; x < x1; x += 2) {
+            const i = (y * aiCanvas.width + x) * 4;
+            const diff = (Math.abs(data[i] - prevFrame[i]) + Math.abs(data[i + 1] - prevFrame[i + 1]) + Math.abs(data[i + 2] - prevFrame[i + 2])) / 3;
+            if (diff > threshold) { if (x < midX) leftM++; else rightM++; }
+          }
+          prevFrame.set(data);
+          $('hudMotion').textContent = `حركة: يسار ${leftM} | يمين ${rightM}`;
+          if (leftM + rightM > 110 && Math.abs(leftM - rightM) > 42) {
+            aiCooldownUntil = Date.now() + Math.max(1, Math.min(10, Number($('aiCooldownInput').value) || 2)) * 1000;
+            changeScore(leftM > rightM ? 0 : 1, 1, true);
+          }
+        } catch {}
+      }
+
+      async function startCamera() {
+        if (!navigator.mediaDevices?.getUserMedia) return toast('المتصفح لا يدعم الكاميرا هنا');
+        stopExternalCam();
+        const devId = $('camDeviceSelect').value;
+        const constraints = devId ? { video: { deviceId: { exact: devId } }, audio: false } : { video: { facingMode: 'environment' }, audio: false };
+        try {
+          stream = await navigator.mediaDevices.getUserMedia(constraints);
+          const v = $('camVideo'); v.srcObject = stream; v.classList.add('active');
+          $('camPlaceholder').style.display = 'none'; $('camHud').classList.add('show');
+          const devs = await navigator.mediaDevices.enumerateDevices();
+          const cams = devs.filter(d => d.kind === 'videoinput');
+          if (cams.length) $('camDeviceSelect').innerHTML = cams.map((c, i) => `<option value="${c.deviceId}">${c.label || 'كاميرا ' + (i + 1)}</option>`).join('');
+          drawCalibration(); toast('تم تشغيل كاميرا الجهاز');
+        } catch (e) { toast('تعذر فتح الكاميرا: ' + (e.name || 'تحقق من HTTPS/الأذونات')); }
+      }
+      function stopExternalCam() { $('extCamImg').classList.remove('active'); $('extCamImg').removeAttribute('src'); $('extCamFrame').classList.remove('active'); $('extCamFrame').removeAttribute('src'); }
+      function stopCamera() { stopAi(); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('camVideo').srcObject = null; $('camVideo').classList.remove('active'); stopExternalCam(); $('camPlaceholder').style.display = 'block'; $('camHud').classList.remove('show'); toast('تم إيقاف الكاميرا'); }
+      function connectExternalCam() {
+        const url = $('extCamUrl').value.trim(); if (!url) return toast('أدخل رابط الكاميرا الثانية');
+        stopAi(); if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; $('camVideo').classList.remove('active'); }
+        stopExternalCam(); $('camPlaceholder').style.display = 'none'; $('camHud').classList.add('show');
+        if ($('extCamType').value === 'iframe') { $('extCamFrame').src = url; $('extCamFrame').classList.add('active'); }
+        else { $('extCamImg').src = url; $('extCamImg').classList.add('active'); drawCalibration(); }
+        toast('تم ربط الكاميرا الثانية');
+      }
+      function takeSnap() {
+        const c = document.createElement('canvas'); c.width = 240; c.height = 140; const ctx = c.getContext('2d'); const v = $('camVideo');
+        if (stream && v.videoWidth) ctx.drawImage(v, 0, 0, c.width, c.height);
+        else { ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#fde68a'; ctx.font = 'bold 20px sans-serif'; ctx.fillText(`${state.scores[0]} - ${state.scores[1]}`, 85, 78); }
+        snapshots.unshift(c.toDataURL('image/jpeg', 0.75)); snapshots = snapshots.slice(0, 6);
+        $('snapList').innerHTML = snapshots.map(s => `<img src="${s}" style="width:110px;height:66px;object-fit:cover;border-radius:8px;border:1px solid var(--border);" />`).join('');
+        toast('تم التقاط صورة');
+      }
+
+      function avHtml(p) { return p?.photo ? `<img src="${p.photo}" alt="${p.name}" />` : '🏓'; }
+
+      function render() {
+        const p0 = getP(state.table[0]), p1 = getP(state.table[1]);
+        $('p0Avatar').innerHTML = avHtml(p0); $('p1Avatar').innerHTML = avHtml(p1);
+        $('p0Name').textContent = p0 ? p0.name : 'بانتظار لاعب 1'; $('p1Name').textContent = p1 ? p1.name : 'بانتظار لاعب 2';
+        $('p0Score').textContent = state.scores[0] || 0; $('p1Score').textContent = state.scores[1] || 0;
+        $('hudScore').textContent = `${state.scores[0] || 0} - ${state.scores[1] || 0}`;
+        $('targetInput').value = state.target; $('diffInput').value = state.diff; $('dropKeepInput').value = state.dropKeep; $('lapWaitInput').value = state.lapWait;
+
+        $('matchModeLabel').textContent = 'الوضع الحالي: ' + (state.mode === 'league' ? 'دوري (بطاقة عشاء مفعلة)' : 'محفظة وانتظار');
+        $('modeLeagueBtn').className = state.mode === 'league' ? 'btn-green' : 'btn-ghost';
+        $('modeWalletBtn').className = state.mode === 'wallet' ? 'btn-green' : 'btn-ghost';
+
+        const sorted = [...state.players].sort((a, b) => (b.points - a.points) || (getMedalScore(b) - getMedalScore(a)));
+        $('topElo').textContent = sorted[0] ? `${sorted[0].name} (${getMedalScore(sorted[0])})` : '—';
+        const allUnlocked = state.players.flatMap(p => getMedalsForPlayer(p).unlocked);
+        const topTier = allUnlocked.sort((a, b) => b.min - a.min)[0];
+        $('topMedalKpi').textContent = topTier ? topTier.label : '—';
+        $('aiPointsKpi').textContent = aiPointsDetected;
+        $('droppedKpi').textContent = state.dropped.length;
+        const dinnerTotal = state.players.reduce((s, p) => s + (p.cards || []).filter(c => c.type === 'dinner').length, 0);
+        $('dinnerTotalKpi').textContent = dinnerTotal;
+        $('statsBadge').textContent = `اللاعبون: ${state.players.length} | المباريات: ${state.history.length} | اللفات: ${state.lapsDone || 0}`;
+
+        $('cardTargetSelect').innerHTML = state.players.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+        Array.from($('cardTypeSelect').options).forEach(o => { if (o.value === 'dinner') o.disabled = state.mode !== 'league'; });
+
+        // جدول الترتيب
+        $('standingsBody').innerHTML = sorted.map((p, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${p.name}</strong></td>
+            <td><span class="badge">${p.group || (idx % 2 === 0 ? 'A' : 'B')}</span></td>
+            <td>${p.wins}</td>
+            <td>${p.losses}</td>
+            <td><strong>${p.points}</strong></td>
+            <td>${getMedalScore(p)}</td>
+          </tr>
+        `).join('') || '<tr><td colspan="7" style="color:var(--muted);">لا يوجد لاعبون بعد.</td></tr>';
+
+        // المجموعات
+        const gA = state.players.filter((p, i) => (p.group || (i % 2 === 0 ? 'A' : 'B')) === 'A').map(p => p.name);
+        const gB = state.players.filter((p, i) => (p.group || (i % 2 === 0 ? 'A' : 'B')) === 'B').map(p => p.name);
+        $('groupAList').textContent = gA.length ? gA.join('، ') : '—';
+        $('groupBList').textContent = gB.length ? gB.join('، ') : '—';
+
+        // مباريات الدوري
+        $('fixturesList').innerHTML = state.fixtures.map((f, i) => {
+          const a = getP(f.a)?.name || 'لاعب';
+          const b = getP(f.b)?.name || 'لاعب';
+          return `<div class="item">
+            <div><strong>${a}</strong> × <strong>${b}</strong> <span class="badge ${f.done ? 'badge-done' : ''}">${f.done ? 'مكتملة' : 'قادمة'}</span></div>
+            <button type="button" class="btn-ghost" data-fix="${i}">وضع على الطاولة</button>
+          </div>`;
+        }).join('') || '<div style="color:var(--muted);">اضغط «توليد مباريات الدوري» لإنشاء الجدول.</div>';
+
+        $('playersList').innerHTML = state.players.map(p => {
+          const { score, unlocked, next } = getMedalsForPlayer(p);
+          const medalsHtml = unlocked.length ? unlocked.map(m => `<span class="medal ${m.mythic ? 'mythic' : ''}">${m.label}</span>`).join(' ') : '<span style="font-size:0.78rem;color:var(--muted);">لم يفتح وسام بعد</span>';
+          const nextText = next ? `الوسام القادم: ${next.min} (باقي ${next.min - score})` : 'وصل لأعلى وسام (100000)';
+          return `<div class="item">
+            <div style="flex:1;min-width:190px;">
+              <strong>${p.name}</strong> <span class="badge">${score} | فوز ${p.wins}</span>
+              <div class="row" style="margin-top:5px;">${medalsHtml}</div>
+              <div style="font-size:0.75rem;color:var(--cyan);margin-top:3px;">${nextText}</div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn-ghost" data-seat="0" data-id="${p.id}">ط1</button>
+              <button type="button" class="btn-ghost" data-seat="1" data-id="${p.id}">ط2</button>
+              <button type="button" class="btn-red" data-del="${p.id}">حذف</button>
+            </div>
+          </div>`;
+        }).join('') || '<div style="color:var(--muted);">لا يوجد لاعبون بعد.</div>';
+
+        $('droppedList').innerHTML = state.dropped.map(d => {
+          const p = getP(d.playerId);
+          return `<div class="item">
+            <div><strong>${p?.name || 'لاعب'}</strong> <span class="badge badge-drop">باقي ${d.lapsLeft} لفة</span></div>
+            <button type="button" class="btn-ghost" data-restore="${d.playerId}">إرجاع للانتظار</button>
+          </div>`;
+        }).join('') || '<div style="color:var(--muted);">لا يوجد هابطون حالياً.</div>';
+
+        $('historyList').innerHTML = state.history.map(h => `
+          <div class="item">
+            <div><strong>${h.winner}</strong> فاز على <strong>${h.loser}</strong> (${h.score})</div>
+            <span class="badge">${h.mode} ${h.dropped ? '• ⬇️ هبوط' : ''} ${h.byAi ? '• 🤖' : ''} ${h.dinnerGranted ? '• 🍽️' : ''} • ${h.time}</span>
+          </div>
+        `).join('') || '<div style="color:var(--muted);">لا توجد مباريات مسجلة.</div>';
+      }
+
+      $('playerPhotoInput').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) { pendingPhoto = ''; $('photoPreview').classList.remove('show'); return; } compressPhoto(f, url => { pendingPhoto = url; $('photoPreview').src = url; $('photoPreview').classList.add('show'); }); });
+      $('addPlayerBtn').addEventListener('click', () => { addPlayer($('playerNameInput').value, $('addDestSelect').value, pendingPhoto); $('playerNameInput').value = ''; pendingPhoto = ''; $('photoPreview').classList.remove('show'); });
+      $('playerNameInput').addEventListener('keydown', e => { if (e.key === 'Enter') { addPlayer($('playerNameInput').value, $('addDestSelect').value, pendingPhoto); $('playerNameInput').value = ''; pendingPhoto = ''; $('photoPreview').classList.remove('show'); } });
+      $('quickPackBtn').addEventListener('click', () => { ['الوالد', 'الوالدة', 'حسين', 'حيدر'].forEach(n => addPlayer(n, $('addDestSelect').value, '')); });
+      $('whatsappBtn').addEventListener('click', shareWhatsapp);
+      $('modeLeagueBtn').addEventListener('click', () => { state.mode = 'league'; save(); render(); });
+      $('modeWalletBtn').addEventListener('click', () => { state.mode = 'wallet'; save(); render(); });
+      $('genLeagueBtn').addEventListener('click', () => { buildFixtures(); save(); render(); toast('تم توليد مباريات الدوري'); });
+      $('shuffleGroupsBtn').addEventListener('click', () => { assignGroups(true); save(); render(); toast('تم توزيع المجموعات A/B'); });
+      $('endLapBtn').addEventListener('click', () => { advanceDroppedLap(); save(); render(); });
+      $('autoMatchBtn').addEventListener('click', pickMatch);
+      $('grantCardBtn').addEventListener('click', grantCard);
+      $('boost500Btn').addEventListener('click', () => boostMedals(500));
+      $('boost4000Btn').addEventListener('click', () => boostMedals(4000));
+      $('aiToggleBtn').addEventListener('click', toggleAi);
+      $('calToggleBtn').addEventListener('click', () => { calMode = !calMode; drawCalibration(); toast(calMode ? 'معايرة الطاولة مفعلة' : 'تم إخفاء المعايرة'); });
+      $('targetInput').addEventListener('change', () => { state.target = Math.max(1, Number($('targetInput').value) || 10); save(); render(); });
+      $('diffInput').addEventListener('change', () => { state.diff = Math.max(1, Number($('diffInput').value) || 2); save(); render(); });
+      $('dropKeepInput').addEventListener('change', () => { state.dropKeep = Math.max(0, Number($('dropKeepInput').value) || 5); save(); render(); });
+      $('lapWaitInput').addEventListener('change', () => { state.lapWait = Math.max(1, Number($('lapWaitInput').value) || 1); save(); render(); });
+      $('lockBtn').addEventListener('click', () => { scoreLocked = !scoreLocked; $('lockBtn').textContent = scoreLocked ? '🔒 مقفلة' : '🔓 قفل النتيجة'; document.querySelectorAll('.score-btn').forEach(b => b.disabled = scoreLocked); });
+      $('swapBtn').addEventListener('click', () => { state.table = [state.table[1], state.table[0]]; state.scores = [state.scores[1], state.scores[0]]; save(); render(); });
+      $('p0Plus').addEventListener('click', () => changeScore(0, 1, false));
+      $('p0Minus').addEventListener('click', () => changeScore(0, -1, false));
+      $('p1Plus').addEventListener('click', () => changeScore(1, 1, false));
+      $('p1Minus').addEventListener('click', () => changeScore(1, -1, false));
+      $('camStartBtn').addEventListener('click', startCamera);
+      $('camStopBtn').addEventListener('click', stopCamera);
+      $('extCamConnectBtn').addEventListener('click', connectExternalCam);
+      $('snapBtn').addEventListener('click', takeSnap);
+      $('undoBtn').addEventListener('click', () => { const prev = history.pop(); if (!prev) return toast('لا يوجد تراجع'); state = JSON.parse(prev); save(); render(); });
+      $('exportBtn').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'kings-table-v11.1.json'; a.click(); });
+      $('resetBtn').addEventListener('click', () => { stopAi(); state = defaultState(); history = []; aiPointsDetected = 0; save(); render(); toast('تم التصفير'); });
+      $('copyCmdBtn').addEventListener('click', () => { navigator.clipboard?.writeText('npx serve .').catch(() => {}); toast('تم نسخ npx serve .'); });
+
+      $('fixturesList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-fix]');
+        if (!btn) return;
+        const f = state.fixtures[Number(btn.dataset.fix)];
+        if (!f) return;
+        state.table = [f.a, f.b]; state.scores = [0, 0];
+        save(); render(); toast('تم وضع المواجهة على الطاولة');
+      });
+
+      $('playersList').addEventListener('click', e => {
+        const seatBtn = e.target.closest('[data-seat]');
+        if (seatBtn) { state.table[Number(seatBtn.dataset.seat)] = seatBtn.dataset.id; state.scores = [0, 0]; save(); render(); return; }
+        const delBtn = e.target.closest('[data-del]');
+        if (delBtn) {
+          const id = delBtn.dataset.del;
+          state.players = state.players.filter(p => p.id !== id);
+          state.queue = state.queue.filter(x => x !== id);
+          state.dropped = state.dropped.filter(d => d.playerId !== id);
+          state.table = state.table.map(x => x === id ? null : x);
+          save(); render();
+        }
+      });
+
+      $('droppedList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-restore]');
+        if (!btn) return;
+        const id = btn.dataset.restore;
+        state.dropped = state.dropped.filter(d => d.playerId !== id);
+        if (!state.queue.includes(id) && !state.table.includes(id)) state.queue.push(id);
+        save(); render(); toast('تم إرجاع اللاعب للانتظار');
+      });
+
+      const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+      if (!(window.isSecureContext || location.protocol === 'https:' || isLocal)) $('httpsAlert').classList.add('show');
+      drawRadar();
+      render();
+    })();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050814" />
+  <title>طاولة الملك v11.1 — ترتيب ومجموعات + هبوط (<5) + رادار + AI + واتساب</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --card: rgba(13, 21, 40, 0.92);
+      --border: rgba(56, 189, 248, 0.22);
+      --accent: #10b981;
+      --cyan: #38bdf8;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --blue: #3b82f6;
+      --purple: #a855f7;
+      --whatsapp: #25d366;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56,189,248,0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(168,85,247,0.15), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1140px; margin: auto; }
+    .https-alert {
+      display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.5);
+      color: #fde68a; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    .https-alert.show { display: flex; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.55rem; background: linear-gradient(135deg,#0284c7,#10b981); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input, select, button { border-radius: 12px; padding: 10px 13px; font-size: 0.9rem; font-weight: 700; }
+    input, select { background: #0f172a; color: var(--text); border: 1px solid var(--border); flex: 1; min-width: 140px; }
+    input[type="number"] { flex: 0 0 auto; width: 92px; min-width: 92px; text-align: center; }
+    input[type="range"] { flex: 0 0 auto; width: 125px; min-width: 105px; padding: 0; }
+    button { border: 0; cursor: pointer; background: #1e293b; color: var(--text); }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-green { background: linear-gradient(135deg,#10b981,#059669); color: #022c22; }
+    .btn-wa { background: linear-gradient(135deg,#25d366,#16a34a); color: #052e16; }
+    .btn-blue { background: linear-gradient(135deg,#3b82f6,#2563eb); color: #fff; }
+    .btn-cyan { background: linear-gradient(135deg,#0ea5e9,#0284c7); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg,#f59e0b,#d97706); color: #271500; }
+    .btn-purple { background: linear-gradient(135deg,#a855f7,#7e22ce); color: #fff; }
+    .btn-red { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .btn-ghost { background: rgba(255,255,255,0.07); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: rgba(15,23,42,0.8); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+    .kpi small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .kpi strong { color: #fde68a; font-size: 1.05rem; }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+    .fighter { background: rgba(15,23,42,0.86); border: 1px solid var(--border); border-radius: 18px; padding: 16px; text-align: center; }
+    .avatar { width: 92px; height: 92px; border-radius: 50%; margin: 0 auto 8px; background: #1e293b; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 2.1rem; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .score { font-size: 3.3rem; font-weight: 900; margin: 8px 0; font-variant-numeric: tabular-nums; }
+    .cam-box { position: relative; min-height: 240px; background: #020617; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .cam-box video, .cam-box img, .cam-box iframe { width: 100%; height: 340px; border: 0; object-fit: cover; display: none; }
+    .cam-box .active { display: block; }
+    .cam-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; display: none; }
+    .cam-overlay.active { display: block; }
+    .cam-hud { position: absolute; top: 10px; left: 10px; right: 10px; display: none; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+    .cam-hud.show { display: flex; }
+    .hud-pill { background: rgba(2,6,23,0.84); border: 1px solid rgba(56,189,248,0.35); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; color: #7dd3fc; }
+    .radar-wrap { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; background: rgba(2,6,23,0.75); border: 1px solid rgba(16,185,129,0.3); border-radius: 14px; padding: 10px 12px; }
+    canvas#radarCanvas { width: 116px; height: 116px; border-radius: 50%; border: 1px solid rgba(16,185,129,0.45); background: radial-gradient(circle, rgba(16,185,129,0.14) 0%, rgba(2,6,23,0.96) 72%); flex-shrink: 0; }
+    .list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .item { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: rgba(15,23,42,0.82); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; background: rgba(56,189,248,0.18); color: #7dd3fc; font-weight: 700; }
+    .badge-drop { background: rgba(239,68,68,0.22); color: #fca5a5; }
+    .badge-done { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .medal { padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.38); }
+    .medal.mythic { background: rgba(168,85,247,0.24); color: #f3e8ff; border-color: rgba(168,85,247,0.65); }
+    .photo-preview { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); display: none; }
+    .photo-preview.show { display: inline-block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid rgba(56,189,248,0.16); text-align: right; }
+    th { color: var(--cyan); font-weight: 800; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #6ee7b7; border: 1px solid #10b981; padding: 10px 18px; border-radius: 999px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 999; }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="httpsAlert" class="https-alert">
+      <span>تنبيه: الكاميرا الداخلية قد تُحجب عند فتح الملف مباشرة من الجهاز. استخدم HTTPS أو localhost للكاميرا، وباقي الأزرار تعمل فوراً.</span>
+      <button type="button" id="copyCmdBtn" class="btn-gold">نسخ npx serve .</button>
+    </div>
+
+    <header>
+      <div>
+<script>
+  // أضف هذا المقطع لربط شاشة التلفاز مع v11.1
+  (function initTvMode() {
+    const TV_CHANNEL = 'kings_table_tv_v11';
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel(TV_CHANNEL) : null;
+    let tvWin = null;
+
+    const headerRow = document.querySelector('header .row');
+    if (headerRow) {
+      const tvBtn = document.createElement('button');
+      tvBtn.type = 'button';
+      tvBtn.className = 'btn-cyan';
+      tvBtn.textContent = '📺 شاشة التلفاز';
+      tvBtn.onclick = openTvWindow;
+
+      const fsBtn = document.createElement('button');
+      fsBtn.type = 'button';
+      fsBtn.className = 'btn-ghost';
+      fsBtn.textContent = '🖥️ ملء الشاشة';
+      fsBtn.onclick = () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      };
+
+      headerRow.prepend(tvBtn, fsBtn);
+    }
+
+    function getCurrentState() {
+      try {
+        return JSON.parse(localStorage.getItem('kings_table_v11_1_state') || '{}');
+      } catch { return {}; }
+    }
+
+    function broadcastState() {
+      const payload = { type: 'STATE_SYNC', state: getCurrentState(), ts: Date.now() };
+      bc?.postMessage(payload);
+      if (tvWin && !tvWin.closed) tvWin.postMessage(payload, '*');
+    }
+
+    const origSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (k, v) {
+      origSetItem(k, v);
+      if (k === 'kings_table_v11_1_state') broadcastState();
+    };
+
+    function openTvWindow() {
+      tvWin = window.open('', 'KingsTableTV', 'width=1280,height=720');
+      if (!tvWin) return alert('اسمح بالنوافذ المنبثقة (Pop-ups) لفتح شاشة التلفاز');
+
+      tvWin.document.open();
+      tvWin.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>TV — طاولة الملك</title>
+      <style>
+        body{margin:0;background:#050814;color:#f8fafc;font-family:'Segoe UI',Tahoma,sans-serif;display:flex;flex-direction:column;justify-content:center;min-height:100vh;padding:28px;box-sizing:border-box}
+        .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:1.4rem;color:#38bdf8;font-weight:800}
+        .arena{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;text-align:center}
+        .box{background:rgba(15,23,42,.92);border:2px solid rgba(56,189,248,.35);border-radius:28px;padding:32px}
+        .name{font-size:2.4rem;font-weight:900;margin-bottom:12px}
+        .score{font-size:7rem;font-weight:900;color:#10b981;line-height:1}
+        .vs{font-size:3rem;font-weight:900;color:#f59e0b}
+        .foot{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:1.2rem}
+        .pill{background:rgba(30,41,59,.9);padding:10px 18px;border-radius:999px;border:1px solid rgba(148,163,184,.3)}
+      </style></head><body>
+        <div class="top"><span id="tvMode">طاولة الملك — عرض التلفاز</span><span id="tvLap">اللفة: 0</span></div>
+        <div class="arena">
+          <div class="box"><div class="name" id="tvP0">لاعب 1</div><div class="score" id="tvS0">0</div></div>
+          <div class="vs">VS</div>
+          <div class="box"><div class="name" id="tvP1">لاعب 2</div><div class="score" id="tvS1">0</div></div>
+        </div>
+        <div class="foot">
+          <span class="pill" id="tvLeader">المتصدر: —</span>
+          <span class="pill" id="tvDropped">الهابطون: لا يوجد</span>
+          <span class="pill" id="tvLast">آخر مباراة: —</span>
+        </div>
+      </body></html>`);
+      tvWin.document.close();
+
+      const paint = (st) => {
+        if (!tvWin || tvWin.closed || !st) return;
+        const players = st.players || [];
+        const byId = id => players.find(p => p.id === id);
+        const p0 = byId(st.table?.[0]), p1 = byId(st.table?.[1]);
+        const d = tvWin.document;
+        d.getElementById('tvP0').textContent = p0?.name || 'بانتظار لاعب 1';
+        d.getElementById('tvP1').textContent = p1?.name || 'بانتظار لاعب 2';
+        d.getElementById('tvS0').textContent = st.scores?.[0] ?? 0;
+        d.getElementById('tvS1').textContent = st.scores?.[1] ?? 0;
+        d.getElementById('tvMode').textContent = `طاولة الملك — ${st.mode === 'wallet' ? 'محفظة' : 'دوري'}`;
+        d.getElementById('tvLap').textContent = `اللفة: ${st.lapsDone || 0}`;
+        const sorted = [...players].sort((a,b) => (b.points||0)-(a.points||0));
+        d.getElementById('tvLeader').textContent = sorted[0] ? `المتصدر: ${sorted[0].name} (${sorted[0].points||0} ن)` : 'المتصدر: —';
+        const drops = (st.dropped || []).map(x => `${byId(x.playerId)?.name || '?'} (${x.lapsLeft} لفة)`);
+        d.getElementById('tvDropped').textContent = drops.length ? `الهابطون: ${drops.join('، ')}` : 'الهابطون: لا يوجد';
+        const last = st.history?.[0];
+        d.getElementById('tvLast').textContent = last ? `آخر مباراة: ${last.winner} × ${last.loser} (${last.score})` : 'آخر مباراة: —';
+      };
+
+      paint(getCurrentState());
+      tvWin.addEventListener('message', e => { if (e.data?.type === 'STATE_SYNC') paint(e.data.state); });
+      bc && (bc.onmessage = e => { if (e.data?.type === 'STATE_SYNC') paint(e.data.state); });
+    }
+  })();
+</script>
+   
+        
+        
